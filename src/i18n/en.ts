@@ -6,7 +6,8 @@ export const en = {
   app: {
     title: 'BSI Results Explorer',
     intro:
-      'Browse race results from results.futanet.hu, find every finisher from a given town, and follow a runner across all races.',
+      'Browse BSI race results, find every finisher from a given town, and follow a runner across all races.',
+    footer: 'This is not an official site, but it uses the public endpoints of results.futanet.hu.',
     tabs: { races: 'Race browser', town: 'Town search', runner: 'Runner', jubilee: 'Jubilee club' },
     language: 'Language',
     copyLink: 'Copy link',
@@ -74,6 +75,11 @@ export const en = {
     showingFirst: (n: number) => `Showing the first ${n} events. Narrow the search to see more.`,
     openCode: 'Open race code',
     noResults: 'no results',
+    view: 'View',
+    viewList: 'List',
+    viewTiles: 'Tiles',
+    moreLists: (n: number) => `+${n} more`,
+    fewerLists: 'Show fewer',
   },
   results: {
     pickRace: 'Pick a race on the left to see its results.',

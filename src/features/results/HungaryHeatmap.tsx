@@ -6,15 +6,16 @@ import { hungaryHeat } from '@/lib/hungaryHeat'
 
 /** square size in map units: about 17 km */
 const CELL = 21
-const MIN_MIX = 15
+const MIN_MIX = 25
 /** a few names to find your way around the map */
 const LANDMARKS = ['Budapest', 'Debrecen', 'Szeged', 'Pécs', 'Győr', 'Miskolc']
 
 /** the country is white in both themes, so what's drawn on it uses fixed colours too */
 const COUNTRY = '#ffffff'
-const INK = '#1c1c1a'
+const INK = '#172238' /* navy */
+const HEAT = '#3558ec' /* brand blue, the busiest square; fixed for the same reason */
 
-const fill = (percent: number) => `color-mix(in oklab, var(--header) ${percent}%, ${COUNTRY})`
+const fill = (percent: number) => `color-mix(in oklab, ${HEAT} ${percent}%, ${COUNTRY})`
 
 /**
  * Where a race's Hungarian finishers live: a grid of squares over the country,

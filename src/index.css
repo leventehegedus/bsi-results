@@ -4,10 +4,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 0.625rem; /* 10px: small chips, menu items */
+  --radius-md: 0.875rem; /* 14px: inputs, selects */
+  --radius-lg: 1.375rem; /* 22px: list rows, alerts */
+  --radius-xl: 1.625rem; /* 26px: cards */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'DM Sans', ui-sans-serif, sans-serif;
+  /* soft navy drop shadow lifted from the reference cards */
+  --shadow-card: 0 18px 40px -16px rgb(23 34 56 / 0.35);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -35,84 +39,88 @@
 }
 
 /*
- * Palette: ink #1c1c1a · blue #234b94 · cream #f0eedf · periwinkle #b1bfe2 · red #e5262f.
- * Tints are mixes of these; every text/background pair meets WCAG AA (4.5:1),
- * focus rings 3:1.
+ * "Sunday Club" palette: cream #fff6db · paper #fffbf2 · navy ink #172238 · slate #4a5368
+ * blue #3558ec · brick red #c43320 · coral #ff6b54 · lilac #c4b2f2 · mint #bce3b4 · periwinkle #9db1ff.
+ * Navy outlines (1.5px), pill buttons, 22–26px card corners, Bricolage Grotesque display + DM Sans body.
+ * Coral, lilac, mint and periwinkle are fills only: never text on cream.
  */
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
-  --background: #f0eedf; /* cream */
-  --foreground: #1c1c1a; /* ink */
-  --card: #f8f7f1; /* cream lifted toward white */
-  --card-foreground: #1c1c1a;
-  --popover: #f8f7f1;
-  --popover-foreground: #1c1c1a;
-  --primary: #234b94; /* blue */
-  --primary-foreground: #f0eedf;
-  --secondary: #b1bfe2; /* periwinkle */
-  --secondary-foreground: #234b94;
-  --muted: #e3e1d3;
-  --muted-foreground: #605f59;
-  --accent: #d4d9e0; /* periwinkle washed into cream: hover / selected rows */
-  --accent-foreground: #234b94;
-  --destructive: #b71c26; /* red darkened so error text reads on cream */
-  --border: #d2d1c3;
-  --input: #b0afa4;
-  --ring: #e5262f; /* red: 3.9:1 on cream */
-  /* accents: red fills (never as text on cream: 3.9:1), blue header band */
-  --brand: #e5262f; /* red: call-to-action buttons, counts, progress, selection edge */
-  --brand-foreground: #ffffff; /* white on red: 4.5:1 (ink is only 3.8:1) */
-  --header: #234b94; /* blue; red on it is only 1.9:1, so no state relies on a red fill here */
-  --header-foreground: #f0eedf;
-  --table-head: #d8deea; /* periwinkle washed into the card */
-  /* what `hover:bg-muted/50` looks like over the card, but opaque: sticky cells
-     can't be see-through or the columns scrolling underneath show through */
-  --table-row-hover: color-mix(in oklab, var(--muted) 50%, var(--card));
-  /* chart series, validated (lightness band, chroma, CVD ΔE ≥ 8, 3:1) on the card */
-  --chart-men: #3463c4; /* the blue's hue, lifted into the band */
-  --chart-women: #e5262f; /* red */
-  --chart-context: #7d7c73; /* "all finishers": neutral context line, 3.9:1 */
-  --chart-series: #3463c4; /* a single series (same validated step as --chart-men) */
-  --chart-highlight: #e5262f; /* the one point a chart is about, e.g. a PB */
-  /* diverging pair for pacing: faster / slower than the start (same validated steps) */
-  --chart-faster: #3463c4;
-  --chart-slower: #e5262f;
+  --background: #fff6db; /* cream */
+  --foreground: #172238; /* navy ink, 14:1 */
+  --card: #fffbf2; /* paper */
+  --card-foreground: #172238;
+  --popover: #fffbf2;
+  --popover-foreground: #172238;
+  --primary: #172238; /* navy: active chips, selected tab */
+  --primary-foreground: #fff6db;
+  --secondary: #c4b2f2; /* lilac */
+  --secondary-foreground: #172238;
+  --muted: #f6ecce; /* cream pressed */
+  --muted-foreground: #4a5368; /* slate, 7:1 */
+  --accent: #ece4fb; /* lilac wash: hover / selected rows */
+  --accent-foreground: #172238;
+  --destructive: #c43320; /* brick red, 5:1 on paper */
+  --border: #e6d9b3; /* cream rule for tables and dividers; outlines use the ink */
+  --input: #172238;
+  --ring: #3558ec;
+  --brand: #3558ec; /* blue: call to action, counts, progress */
+  --brand-foreground: #ffffff; /* 4.9:1 */
+  --header: #fff6db;
+  --header-foreground: #172238;
+  --table-head: #f6ecce;
+  --table-row-hover: #fdf3d6;
+  --chart-men: #3558ec; /* blue */
+  --chart-women: #c43320; /* brick red */
+  --chart-context: #7d8496; /* slate lifted, 3.5:1 on paper */
+  --chart-series: #3558ec;
+  --chart-highlight: #c43320;
+  --chart-faster: #3558ec;
+  --chart-slower: #c43320;
+  /* page wash: the reference's coral, lilac and mint, blurred into the cream */
+  --page-gradient:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(255 107 84 / 0.28), transparent 70%),
+    radial-gradient(55rem 45rem at 100% 15%, rgb(196 178 242 / 0.45), transparent 70%),
+    radial-gradient(60rem 40rem at 50% 100%, rgb(188 227 180 / 0.45), transparent 70%);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #1c1c1a; /* ink */
-  --foreground: #f0eedf; /* cream */
-  --card: #272624;
-  --card-foreground: #f0eedf;
-  --popover: #2b2b28;
-  --popover-foreground: #f0eedf;
-  --primary: #b1bfe2; /* periwinkle */
-  --primary-foreground: #234b94;
-  --secondary: #234b94; /* blue */
-  --secondary-foreground: #f0eedf;
-  --muted: #31312e;
-  --muted-foreground: #acaba0;
-  --accent: #1c366a; /* blue sunk into ink */
-  --accent-foreground: #f0eedf;
-  --destructive: #f8606a; /* red, lifted for 4.5:1 on cards */
-  --border: #3a3936;
-  --input: #5c5b55;
-  --ring: #e5262f; /* red */
-  --brand: #e5262f;
-  --brand-foreground: #ffffff;
-  --header: #234b94;
-  --header-foreground: #f0eedf;
-  --table-head: #1f3a6c; /* blue sunk into the card */
-  --table-row-hover: color-mix(in oklab, var(--muted) 50%, var(--card));
-  --chart-men: #5b84d4;
-  --chart-women: #e5262f;
-  --chart-context: #8d8c84; /* 4.5:1 */
-  --chart-series: #5b84d4;
-  --chart-highlight: #e5262f;
-  --chart-faster: #5b84d4;
-  --chart-slower: #e5262f;
+  --background: #172238; /* navy */
+  --foreground: #fff6db; /* cream */
+  --card: #1e2b46;
+  --card-foreground: #fff6db;
+  --popover: #22304e;
+  --popover-foreground: #fff6db;
+  --primary: #fff6db;
+  --primary-foreground: #172238;
+  --secondary: #c4b2f2;
+  --secondary-foreground: #172238;
+  --muted: #26355a;
+  --muted-foreground: #b9c0d3;
+  --accent: #2c3c63;
+  --accent-foreground: #fff6db;
+  --destructive: #ff8a78;
+  --border: #33436a;
+  --input: #fff6db;
+  --ring: #9db1ff;
+  --brand: #9db1ff; /* periwinkle: blue lifted for navy */
+  --brand-foreground: #172238;
+  --header: #172238;
+  --header-foreground: #fff6db;
+  --table-head: #26355a;
+  --table-row-hover: #24324f;
+  --chart-men: #9db1ff;
+  --chart-women: #ff6b54;
+  --chart-context: #8a93a8;
+  --chart-series: #9db1ff;
+  --chart-highlight: #ff6b54;
+  --chart-faster: #9db1ff;
+  --chart-slower: #ff6b54;
+  --page-gradient:
+    radial-gradient(60rem 40rem at 0% 0%, rgb(255 107 84 / 0.16), transparent 70%),
+    radial-gradient(55rem 45rem at 100% 15%, rgb(196 178 242 / 0.18), transparent 70%),
+    radial-gradient(60rem 40rem at 50% 100%, rgb(53 88 236 / 0.25), transparent 70%);
 }
 
 @layer base {
@@ -120,6 +128,16 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans tabular-nums;
+    background-image: var(--page-gradient);
+    /* the wash stays put behind the content instead of stretching down a long page */
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  [data-slot='card-title'] {
+    @apply font-display font-extrabold tracking-[-0.03em];
   }
 }

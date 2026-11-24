@@ -299,9 +299,11 @@ export function JubileeClub() {
 
               {/* the wide year grid is unusable on a phone: cards there instead */}
               {/* @container: an open chart is as wide as this box, however far the years scroll */}
-              <div className="@container hidden rounded-md border sm:block">
+              {/* the table scrolls inside a screen-high box so its sticky header stays in view
+                  (a horizontal scroller can't also stick to the page) */}
+              <div className="@container hidden overflow-hidden rounded-md border sm:block [&>[data-slot=table-container]]:max-h-[calc(100svh-7rem)] [&>[data-slot=table-container]]:overflow-y-auto">
                 <Table>
-                  <TableHeader>
+                  <TableHeader className="sticky top-0 z-30">
                     <TableRow>
                       <TableHead ref={indexCell} className="bg-table-head sticky left-0 z-20">
                         #
