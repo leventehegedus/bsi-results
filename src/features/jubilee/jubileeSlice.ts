@@ -228,7 +228,8 @@ export const selectVisibleYears = createSelector([selectJubilee, selectPageMembe
 
 /** Bands worth offering as pages: everything above the entry bar. */
 export const selectPageBands = createSelector([selectJubilee], (j) =>
-  j.bands.filter((b) => b.id !== PENDING_BAND).sort((a, b) => a.from - b.from),
+  // most finishes first
+  j.bands.filter((b) => b.id !== PENDING_BAND).sort((a, b) => b.from - a.from),
 )
 
 /** "00:00:00" marks a finish the club's lists have no time for. */

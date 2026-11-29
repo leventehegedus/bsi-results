@@ -5,7 +5,8 @@ export const hu: Messages = {
   app: {
     title: 'BSI eredménykereső',
     intro:
-      'Böngéssz a results.futanet.hu versenyeredményei között, keresd meg egy település összes befutóját, és kövess egy futót az összes versenyén.',
+      'Böngéssz a BSI versenyeredményei között, keresd meg egy település összes befutóját, és kövess egy futót az összes versenyén.',
+    footer: 'Ez nem hivatalos felület, de a results.futanet.hu nyilvános végpontjait használja.',
     tabs: { races: 'Versenyek', town: 'Települési keresés', runner: 'Futó', jubilee: 'Jubileumi klub' },
     language: 'Nyelv',
     copyLink: 'Link másolása',
@@ -71,6 +72,11 @@ export const hu: Messages = {
     showingFirst: (n) => `Az első ${n} esemény látszik. Szűkítsd a keresést a többihez.`,
     openCode: 'Versenykód megnyitása:',
     noResults: 'nincs eredmény',
+    view: 'Nézet',
+    viewList: 'Lista',
+    viewTiles: 'Csempék',
+    moreLists: (n: number) => `+${n} további`,
+    fewerLists: 'Kevesebb',
   },
   results: {
     pickRace: 'Válassz egy versenyt a bal oldalon az eredményekhez.',

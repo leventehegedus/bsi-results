@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from 'react'
-import { ChevronRight, Search, Star, X } from 'lucide-react'
+import { ChevronRight, LayoutGrid, List, Search, Star, X } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useT } from '@/i18n'
+import { useLang, useT } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { ResultsPanel } from '@/features/results/ResultsPanel'
@@ -21,6 +21,16 @@ const CURRENT_YEAR = String(new Date().getFullYear())
 const CODE_RE = /^\d{4}[a-z0-9_]+$/i
 /** The list and the results sit side by side from Tailwind's `lg` breakpoint up. */
 const SIDE_BY_SIDE = '(min-width: 1024px)'
+const VIEW_KEY = 'bsi:raceView'
+type RaceView = 'list' | 'tiles'
+
+function loadView(): RaceView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'tiles' ? 'tiles' : 'list'
+  } catch {
+    return 'list'
+  }
+}
 
 export function RaceBrowser() {
   const dispatch = useAppDispatch()
@@ -39,11 +49,21 @@ export function RaceBrowser() {
   // while searching, only years with matches are listed
   const shownYears = searching ? years.filter((y) => y.events.length) : years
   const resultsRef = useRef<HTMLDivElement>(null)
+  const [view, setViewState] = useState<RaceView>(loadView)
+  const setView = (v: RaceView) => {
+    setViewState(v)
+    try {
+      localStorage.setItem(VIEW_KEY, v)
+    } catch {
+      // private mode: the choice just isn't remembered
+    }
+  }
 
   /** Select a race; on small screens, where the results are below the list, scroll to them. */
   const openRace = (id: string) => {
     dispatch(selectRace(id))
-    if (window.matchMedia(SIDE_BY_SIDE).matches) return
+    // tiles always put the results below; the list only does on small screens
+    if (view === 'list' && window.matchMedia(SIDE_BY_SIDE).matches) return
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     // after the panel has rendered for the new race
     requestAnimationFrame(() =>
@@ -52,45 +72,90 @@ export function RaceBrowser() {
   }
 
 
+  const openCode = status === 'succeeded' && eventCount === 0 && CODE_RE.test(query.trim()) && (
+    <button type="button" className="text-sm underline underline-offset-4" onClick={() => openRace(query.trim())}>
+      {t.races.openCode} <span className="font-mono">{query.trim()}</span>
+    </button>
+  )
+  const header = (
+    <CardHeader>
+      <CardTitle>{t.races.title}</CardTitle>
+      <CardAction>
+        <ViewToggle view={view} onChange={setView} />
+      </CardAction>
+    </CardHeader>
+  )
+  const controls = (
+    <>
+      <div className="relative">
+        <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+        <Input
+          className="pl-8"
+          placeholder={t.races.search}
+          value={query}
+          onChange={(e) => dispatch(setQuery(e.target.value))}
+        />
+      </div>
+
+      {status === 'failed' && (
+        <Alert variant="destructive">
+          <AlertTitle>{t.races.loadFailed}</AlertTitle>
+          {catalogue.error && 'message' in catalogue.error && (
+            <AlertDescription>{catalogue.error.message}</AlertDescription>
+          )}
+        </Alert>
+      )}
+
+      <div className="text-muted-foreground text-xs">
+        {status === 'succeeded' &&
+          t.races.summary(eventCount.toLocaleString('hu-HU'), raceCount.toLocaleString('hu-HU'))}
+      </div>
+
+      {favourites.length > 0 && !searching && (
+        <FavouriteRaces
+          races={favourites}
+          selectedId={selectedId}
+          onSelect={openRace}
+          onRemove={(race) => dispatch(toggleRace(race))}
+        />
+      )}
+    </>
+  )
+  // keyed so the filter form resets when another race is picked
+  const results = (
+    <div ref={resultsRef} className="min-w-0 scroll-mt-20">
+      <ResultsPanel key={selectedId ?? 'none'} />
+    </div>
+  )
+
+  if (view === 'tiles')
+    return (
+      <div className="flex flex-col gap-6">
+        <Card className="min-w-0 gap-4">
+          {header}
+          <CardContent className="flex flex-col gap-4">
+            {controls}
+            <RaceTiles
+              years={shownYears}
+              loading={status === 'loading'}
+              searching={searching}
+              selectedId={selectedId}
+              onSelect={openRace}
+            />
+            {openCode}
+          </CardContent>
+        </Card>
+        {/* the empty state says "pick a race on the left", which only fits the list view */}
+        {selectedId && results}
+      </div>
+    )
+
   return (
     <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
       <Card className="min-w-0 gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100svh-3rem)] lg:self-start">
-        <CardHeader>
-          <CardTitle>{t.races.title}</CardTitle>
-        </CardHeader>
+        {header}
         <CardContent className="flex min-h-0 flex-col gap-3">
-          <div className="relative">
-            <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
-            <Input
-              className="pl-8"
-              placeholder={t.races.search}
-              value={query}
-              onChange={(e) => dispatch(setQuery(e.target.value))}
-            />
-          </div>
-
-          {status === 'failed' && (
-            <Alert variant="destructive">
-              <AlertTitle>{t.races.loadFailed}</AlertTitle>
-              {catalogue.error && 'message' in catalogue.error && (
-                <AlertDescription>{catalogue.error.message}</AlertDescription>
-              )}
-            </Alert>
-          )}
-
-          <div className="text-muted-foreground text-xs">
-            {status === 'succeeded' &&
-              t.races.summary(eventCount.toLocaleString('hu-HU'), raceCount.toLocaleString('hu-HU'))}
-          </div>
-
-          {favourites.length > 0 && !searching && (
-            <FavouriteRaces
-              races={favourites}
-              selectedId={selectedId}
-              onSelect={openRace}
-              onRemove={(race) => dispatch(toggleRace(race))}
-            />
-          )}
+          {controls}
 
           <ul className="-mx-2 max-h-[60svh] overflow-y-auto lg:max-h-none lg:min-h-0 lg:flex-1">
             {status === 'loading' &&
@@ -120,25 +185,12 @@ export function RaceBrowser() {
                   />
                 )
               })}
-            {status === 'succeeded' && eventCount === 0 && CODE_RE.test(query.trim()) && (
-              <li className="px-2 py-2">
-                <button
-                  type="button"
-                  className="text-sm underline underline-offset-4"
-                  onClick={() => openRace(query.trim())}
-                >
-                  {t.races.openCode} <span className="font-mono">{query.trim()}</span>
-                </button>
-              </li>
-            )}
+            {openCode && <li className="px-2 py-2">{openCode}</li>}
           </ul>
         </CardContent>
       </Card>
 
-      {/* keyed so the filter form resets when another race is picked */}
-      <div ref={resultsRef} className="min-w-0 scroll-mt-4">
-        <ResultsPanel key={selectedId ?? 'none'} />
-      </div>
+      {results}
     </div>
   )
 }
@@ -172,7 +224,7 @@ function FavouriteRaces(props: {
               <span className="block truncate text-sm font-medium">{r.name}</span>
               <span
                 className={cn(
-                  'block font-mono text-xs',
+                  'block text-xs',
                   props.selectedId === r.id ? 'text-primary-foreground/85' : 'text-muted-foreground',
                 )}
               >
@@ -283,7 +335,7 @@ function EventGroup(props: {
                 {/* the year is already on the year group */}
                 {ev.label.replace(new RegExp(`\\s+${ev.from.slice(0, 4)}$`), '')}
               </span>
-              <span className="text-muted-foreground block font-mono text-xs">{dates}</span>
+              <span className="text-muted-foreground block text-xs">{dates}</span>
             </span>
             <Badge variant="brand" className="mt-0.5">
               {ev.races.length}
@@ -344,10 +396,216 @@ function RaceItem(props: {
       )}
     >
       <div className="text-sm font-medium break-words">{name}</div>
-      <div className={cn('font-mono text-xs', props.selected ? 'text-primary-foreground/85' : 'text-muted-foreground')}>
+      <div className={cn('text-xs', props.selected ? 'text-primary-foreground/85' : 'text-muted-foreground')}>
         {r.date}
         {meta?.meret === 0 && ` · ${t.races.noResults}`}
       </div>
+    </button>
+  )
+}
+
+/** List / tiles switch, styled like the header's segmented pills. */
+function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) {
+  const t = useT()
+  const options = [
+    { v: 'list' as const, Icon: List, label: t.races.viewList },
+    { v: 'tiles' as const, Icon: LayoutGrid, label: t.races.viewTiles },
+  ]
+  return (
+    <div role="group" aria-label={t.races.view} className="border-foreground flex gap-0.5 rounded-full border-[1.5px] p-0.5">
+      {options.map(({ v, Icon, label }) => (
+        <button
+          key={v}
+          type="button"
+          title={label}
+          aria-label={label}
+          aria-pressed={props.view === v}
+          onClick={() => props.onChange(v)}
+          className={cn(
+            'flex h-7 w-8 items-center justify-center rounded-full transition-colors',
+            props.view === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent',
+          )}
+        >
+          <Icon className="size-4" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Date-block fills from the reference's schedule rows; navy text reads on all of them. */
+/** Lists shown on a tile before "+N more". */
+const TILE_PILLS = 6
+const TILE_FILLS = ['bg-[#ff6b54]', 'bg-[#c4b2f2]', 'bg-[#9db1ff]', 'bg-[#bce3b4]']
+
+/** Events as a grid of tiles, one year at a time (all years while searching). */
+function RaceTiles(props: {
+  years: YearGroup[]
+  loading: boolean
+  searching: boolean
+  selectedId: string | null
+  onSelect: (id: string) => void
+}) {
+  const t = useT()
+  const withEvents = props.years.filter((y) => y.events.length)
+  const selectedYear = withEvents.find((y) => y.events.some((e) => e.races.some((r) => r.id === props.selectedId)))?.year
+  const [year, setYear] = useState<string | null>(null)
+  const active = year ?? selectedYear ?? withEvents[0]?.year
+  const events = props.searching
+    ? withEvents.flatMap((y) => y.events)
+    : (withEvents.find((y) => y.year === active)?.events ?? [])
+
+  if (props.loading)
+    return (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <Skeleton key={i} className="h-32 rounded-xl" />
+        ))}
+      </div>
+    )
+
+  return (
+    <div className="flex flex-col gap-4">
+      {!props.searching && (
+        <div role="group" aria-label={t.races.title} className="flex flex-wrap gap-2">
+          {withEvents.map((y) => (
+            <button
+              key={y.year}
+              type="button"
+              aria-pressed={y.year === active}
+              onClick={() => setYear(y.year)}
+              className={cn(
+                'border-foreground h-9 rounded-full border-[1.5px] px-4 text-sm font-medium transition-colors',
+                y.year === active ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+              )}
+            >
+              {y.year}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {events.slice(0, MAX_VISIBLE).map((ev, i) => (
+          <EventTile
+            key={ev.key}
+            event={ev}
+            fill={TILE_FILLS[i % TILE_FILLS.length]}
+            selectedId={props.selectedId}
+            onSelect={props.onSelect}
+          />
+        ))}
+      </ul>
+      {events.length > MAX_VISIBLE && (
+        <p className="text-muted-foreground text-xs">{t.races.showingFirst(MAX_VISIBLE)}</p>
+      )}
+    </div>
+  )
+}
+
+function EventTile(props: {
+  event: VisibleEvent
+  fill: string
+  selectedId: string | null
+  onSelect: (id: string) => void
+}) {
+  const { event: ev } = props
+  const lang = useLang()
+  const duplicates = useMemo(() => duplicateNames(ev.races), [ev.races])
+  const day = new Date(`${ev.from}T00:00:00`)
+  const dates = ev.from === ev.to ? ev.from : `${ev.from} – ${ev.to.slice(5)}`
+  const label = ev.label.replace(new RegExp(`\\s+${ev.from.slice(0, 4)}$`), '')
+  const single = ev.races.length === 1 ? ev.races[0] : null
+  const selected = ev.races.some((r) => r.id === props.selectedId)
+  const t = useT()
+  // big events (a marathon weekend has 40-60 lists) would make a towering tile
+  const [expanded, setExpanded] = useState(
+    () => ev.races.findIndex((r) => r.id === props.selectedId) >= TILE_PILLS,
+  )
+  const shown = expanded ? ev.races : ev.races.slice(0, TILE_PILLS)
+  return (
+    <li
+      className={cn(
+        'border-foreground bg-card relative flex overflow-hidden rounded-xl border-[1.5px] transition-shadow',
+        selected ? 'ring-brand ring-offset-card ring-2 ring-offset-2' : 'hover:shadow-card',
+      )}
+    >
+      <div
+        className={cn(
+          'border-foreground flex w-24 shrink-0 flex-col items-center justify-center border-r-[1.5px] border-dashed px-2 py-4 text-center text-[#172238]',
+          props.fill,
+        )}
+      >
+        <span className="text-xs font-semibold tracking-[0.14em] uppercase">
+          {day.toLocaleDateString(lang, { month: 'short' })}
+        </span>
+        <span className="font-display text-4xl leading-none font-extrabold tracking-tight">{day.getDate()}</span>
+        <span className="text-xs">{day.toLocaleDateString(lang, { weekday: 'long' })}</span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+        {single ? (
+          // the whole tile is the click target for a one-list event
+          <button
+            type="button"
+            onClick={() => props.onSelect(single.id)}
+            className="font-display text-left text-lg leading-tight font-bold tracking-tight break-words after:absolute after:inset-0"
+          >
+            {label}
+          </button>
+        ) : (
+          <h3 className="text-lg leading-tight font-bold break-words">{label}</h3>
+        )}
+        <span className="text-muted-foreground text-xs">{dates}</span>
+        {!single && (
+          <ul className="flex flex-wrap gap-1.5">
+            {shown.map((r) => (
+              <li key={r.id}>
+                <RacePill
+                  race={r}
+                  needsFullName={duplicates.has(r.name)}
+                  selected={props.selectedId === r.id}
+                  onSelect={props.onSelect}
+                />
+              </li>
+            ))}
+            {ev.races.length > TILE_PILLS && (
+              <li>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setExpanded((x) => !x)}
+                  className="text-brand rounded-full px-2 py-0.5 text-xs font-semibold underline-offset-4 hover:underline"
+                >
+                  {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
+                </button>
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+    </li>
+  )
+}
+
+/** One result list of an event, as a pill; like RaceItem, fetches the full name only when the short one is ambiguous. */
+function RacePill(props: {
+  race: RaceListItem
+  needsFullName: boolean
+  selected: boolean
+  onSelect: (id: string) => void
+}) {
+  const r = props.race
+  const { data: meta } = useRaceQuery(r.id, { skip: !props.needsFullName })
+  return (
+    <button
+      type="button"
+      title={meta?.nev || r.name}
+      onClick={() => props.onSelect(r.id)}
+      className={cn(
+        'border-foreground rounded-full border px-2.5 py-0.5 text-left text-xs font-medium transition-colors',
+        props.selected ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+      )}
+    >
+      {meta?.nev || r.name}
     </button>
   )
 }
