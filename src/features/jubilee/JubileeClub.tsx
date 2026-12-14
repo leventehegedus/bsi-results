@@ -235,7 +235,7 @@ export function JubileeClub() {
 
           {/* one page per band of finishes: only that page's file is downloaded */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-muted-foreground text-xs">{t.jubilee.bandsLabel}</span>
+            <span className="mono-label text-muted-foreground">{t.jubilee.bandsLabel}</span>
             <div className="flex flex-wrap gap-1.5">
               {bands.map((band) => (
                 <button
@@ -245,7 +245,7 @@ export function JubileeClub() {
                   disabled={searching}
                   onClick={() => dispatch(setBand(band.id))}
                   className={cn(
-                    'flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm transition-colors disabled:opacity-50',
+                    'border-input flex items-center gap-1.5 border px-2.5 py-1 text-sm transition-colors disabled:opacity-50',
                     !searching && band.id === j.band
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'hover:bg-accent',

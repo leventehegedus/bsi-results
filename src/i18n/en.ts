@@ -172,7 +172,7 @@ export const en = {
     through: (year: number) => `Complete through ${year}`,
     bandsLabel: 'Pages by finishes',
     noTimeNote: 'A ✓ marks a finish the lists record without a time.',
-    bestNote: "The runner's best time is highlighted in red.",
+    bestNote: "The runner's best time is highlighted in orange.",
     showChart: 'Finish times chart',
     averageLabel: (n: number) => `Moving average (${n} finishes)`,
     noTimes: 'No times recorded for this runner.',

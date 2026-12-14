@@ -5,6 +5,7 @@
 
 @theme inline {
   /* square corners everywhere; rounded-full stays for dots and legend swatches */
+  --radius: 0px; /* bare `rounded`, `rounded-l`, `rounded-r` */
   --radius-xs: 0px;
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -47,7 +48,7 @@
  * "Tempózóna" palette (futotempo.vercel.app): white · ink #171717 · grey #606060
  * · light grey #f2f2f2 · signal orange #ff350d.
  * Square corners, hairline ink borders, Inter Tight text, Fragment Mono uppercase labels.
- * Orange is a fill (buttons, highlights, marks) with ink on it: as text on white it is only 3.4:1.
+ * One orange, exactly futotempo's #ff350d, in both themes: ink on orange 4.9:1, orange on ink 4.9:1.
  */
 :root {
   color-scheme: light;
@@ -65,7 +66,7 @@
   --muted-foreground: #606060; /* 6.3:1 */
   --accent: #f2f2f2;
   --accent-foreground: #171717;
-  --destructive: #c42a0b; /* orange darkened to 5.5:1 for error text */
+  --destructive: #c42a0a; /* futotempo's alert red */
   --border: rgb(23 23 23 / 0.14);
   --input: rgb(23 23 23 / 0.35);
   --ring: #ff350d;
@@ -76,12 +77,12 @@
   --table-head: #f2f2f2;
   --table-row-hover: #f7f7f7;
   --chart-men: #171717;
-  --chart-women: #d4300c; /* orange deepened to 4.9:1: also used as text */
+  --chart-women: #ff350d;
   --chart-context: #8c8c8c; /* 3.4:1 on white */
   --chart-series: #171717;
   --chart-highlight: #ff350d;
   --chart-faster: #171717;
-  --chart-slower: #d4300c; /* shown as text in the results table */
+  --chart-slower: #ff350d;
 }
 
 .dark {
@@ -111,12 +112,74 @@
   --table-head: #2a2a2a;
   --table-row-hover: #242424;
   --chart-men: #e8e8e8;
-  --chart-women: #ff5a3a;
+  --chart-women: #ff350d;
   --chart-context: #8c8c8c;
   --chart-series: #e8e8e8;
-  --chart-highlight: #ff5a3a;
+  --chart-highlight: #ff350d;
   --chart-faster: #e8e8e8;
-  --chart-slower: #ff5a3a;
+  --chart-slower: #ff350d;
+}
+
+/* Orange "+" marks on the two top corners of a block (futotempo). */
+@utility plus-corners {
+  position: relative;
+  &::before,
+  &::after {
+    content: '+' / '';
+    position: absolute;
+    top: -0.8rem;
+    color: var(--brand);
+    font: 500 1.25rem/1 var(--font-sans);
+  }
+  &::before {
+    left: -0.4rem;
+  }
+  &::after {
+    right: -0.4rem;
+  }
+}
+
+/* Fine film grain over a photo box: inline SVG noise, so no extra request (futotempo). */
+@utility photo-grain {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* Arrow cell after a primary button label; empty alt text keeps it out of the name (futotempo). */
+@utility btn-arrow {
+  &::after {
+    content: '→' / '';
+    display: inline-block;
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  &:hover::after {
+    transform: translateX(0.25rem);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    animation: hero-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 /* the reference's small uppercase mono labels: nav, field labels, buttons */

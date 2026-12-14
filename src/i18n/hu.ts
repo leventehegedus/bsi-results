@@ -169,7 +169,7 @@ export const hu: Messages = {
     through: (year) => `${year}-ig teljes`,
     bandsLabel: 'Oldalak teljesítés szerint',
     noTimeNote: 'A ✓ olyan teljesítés, amelyhez a listák nem őriztek meg időt.',
-    bestNote: 'A futó legjobb ideje pirossal kiemelve.',
+    bestNote: 'A futó legjobb ideje narancssárgával kiemelve.',
     showChart: 'Célidők diagramja',
     averageLabel: (n: number) => `Mozgóátlag (${n} befutás)`,
     noTimes: 'Ehhez a futóhoz nincs rögzített idő.',

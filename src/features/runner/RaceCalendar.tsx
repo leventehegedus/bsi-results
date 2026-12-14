@@ -8,7 +8,7 @@ const ROW = 'grid grid-cols-[2.5rem_repeat(12,minmax(0,1fr))_3.5rem] items-cente
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
 
 const formatKm = (km: number) => km.toLocaleString('hu-HU', { maximumFractionDigits: 1 })
-const fill = (percent: number) => `color-mix(in oklab, var(--chart-series) ${percent}%, var(--card))`
+const fill = (percent: number) => `color-mix(in oklab, var(--brand) ${percent}%, var(--card))`
 
 /**
  * A runner's kilometres per month: one row per year, darker is more. Hover or

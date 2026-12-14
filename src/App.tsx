@@ -11,6 +11,8 @@ import { LANGS, saveLang, useLang, useT } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { applyTheme, saveTheme, THEME_MODES, watchSystemTheme, type ThemeMode } from '@/theme'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { photos, type PhotoSource } from '@/assets/photos'
+import { HeroPhoto, Photo } from '@/components/Photo'
 
 export default function App() {
   const dispatch = useAppDispatch()
@@ -81,8 +83,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* dark hero band; the reference's photo becomes a soft light falling from the top right */}
-      <section className="bg-header text-header-foreground bg-[radial-gradient(ellipse_70%_90%_at_85%_10%,rgb(255_255_255/0.14),transparent_70%)]">
+      {/* dark hero band over a black-and-white photo, one per tab, as on futotempo */}
+      <section className="bg-header text-header-foreground relative isolate">
+        <HeroPhoto key={tab} src={HERO_PHOTOS[tab]} />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
           <h1 className="text-5xl leading-[0.95] tracking-[-0.05em] uppercase sm:text-7xl lg:text-[5.5rem]">
             <TwoToneTitle text={t.app.title} />
@@ -106,6 +109,12 @@ export default function App() {
             <JubileeClub />
           </TabsContent>
       </main>
+
+      {/* futotempo's photo pair above the footer */}
+      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-16 sm:gap-10 sm:px-6">
+        <Photo src={photos.legs} className="h-48 sm:h-72" />
+        <Photo src={photos.shoe} className="h-48 sm:h-72" />
+      </div>
 
       <footer className="bg-muted text-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-14 pb-8 sm:px-6">
@@ -151,6 +160,13 @@ function TwoToneTitle({ text }: { text: string }) {
 }
 
 const YEAR = new Date().getFullYear()
+
+const HERO_PHOTOS: Record<AppTab, PhotoSource> = {
+  races: photos.crowd,
+  town: photos.street,
+  runner: photos.dusk,
+  jubilee: photos.hill,
+}
 
 const NAV: { value: AppTab; Icon: LucideIcon }[] = [
   { value: 'races', Icon: ListOrdered },

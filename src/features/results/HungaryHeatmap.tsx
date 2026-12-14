@@ -102,14 +102,14 @@ export function HungaryHeatmap({ rows, onShowTown }: { rows: BreakdownRow[]; onS
               y={c.y}
               width={CELL - 1}
               height={CELL - 1}
-              rx={2}
+              rx={0}
               fill={fill(mix(c.count))}
               onPointerEnter={() => setActive(i)}
               onClick={() => pick(i)}
               className="cursor-pointer"
             />
           ))}
-          {cell && <rect x={cell.x} y={cell.y} width={CELL - 1} height={CELL - 1} rx={2} fill="none" stroke={INK} strokeWidth={2} className="pointer-events-none" />}
+          {cell && <rect x={cell.x} y={cell.y} width={CELL - 1} height={CELL - 1} rx={0} fill="none" stroke={INK} strokeWidth={2} className="pointer-events-none" />}
           {landmarks.map(([name, x, y]) => (
             <text
               key={name}
