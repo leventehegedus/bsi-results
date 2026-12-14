@@ -702,7 +702,7 @@ function EmptyState({ text }: { text: string }) {
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border px-4 py-3">
+    <div className="reveal rounded-lg border px-4 py-3">
       <dt className="mono-label text-muted-foreground">{label}</dt>
       <dd className="text-primary text-3xl font-medium tracking-[-0.04em] tabular-nums">{value}</dd>
     </div>

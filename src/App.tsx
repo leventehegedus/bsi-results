@@ -88,7 +88,7 @@ export default function App() {
         <HeroPhoto key={tab} src={HERO_PHOTOS[tab]} />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
           <h1 className="text-5xl leading-[0.95] tracking-[-0.05em] uppercase sm:text-7xl lg:text-[5.5rem]">
-            <TwoToneTitle text={t.app.title} />
+            <HeroTitle text={t.app.title} />
           </h1>
           <p className="text-header-foreground/85 max-w-xl text-lg leading-relaxed">{t.app.intro}</p>
         </div>
@@ -111,10 +111,12 @@ export default function App() {
       </main>
 
       {/* futotempo's photo pair above the footer */}
-      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-16 sm:gap-10 sm:px-6">
+      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-4 sm:gap-10 sm:px-6">
         <Photo src={photos.legs} className="h-48 sm:h-72" />
         <Photo src={photos.shoe} className="h-48 sm:h-72" />
       </div>
+
+      <Marquee words={t.app.marquee} />
 
       <footer className="bg-muted text-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-14 pb-8 sm:px-6">
@@ -149,6 +151,47 @@ export default function App() {
 }
 
 /** The reference's two-tone headline: last word in signal orange, the rest in the surrounding ink. */
+/**
+ * The hero's two-line headline: each line slides up out of its own mask (see .hero-line),
+ * the last word in orange, as on futotempo.
+ */
+function HeroTitle({ text }: { text: string }) {
+  const cut = text.lastIndexOf(' ')
+  return (
+    <>
+      <span className="hero-line block overflow-hidden pt-[0.14em]">
+        <span>{text.slice(0, cut)}</span>
+      </span>
+      <span className="hero-line block overflow-hidden pt-[0.14em]">
+        <span className="text-brand">{text.slice(cut + 1)}.</span>
+      </span>
+    </>
+  )
+}
+
+/** Huge looping band of race distances above the footer; decorative, hidden from assistive tech. */
+function Marquee({ words }: { words: readonly string[] }) {
+  // Two identical halves: the animation moves by exactly one half, so the loop is seamless.
+  const half = (
+    <span className="flex shrink-0 items-center gap-[0.4em] pr-[0.4em]">
+      {words.map((w) => (
+        <span key={w} className="flex items-center gap-[0.4em]">
+          {w}
+          <span className="text-brand">+</span>
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <div aria-hidden="true" className="overflow-hidden py-6 select-none md:py-10">
+      <div className="marquee-track text-foreground/10 flex w-max text-[clamp(3.5rem,10vw,9rem)] leading-none font-medium tracking-[-0.05em] uppercase">
+        {half}
+        {half}
+      </div>
+    </div>
+  )
+}
+
 function TwoToneTitle({ text }: { text: string }) {
   const cut = text.lastIndexOf(' ')
   return (

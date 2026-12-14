@@ -1,28 +1,28 @@
 import type { PhotoSource } from '@/assets/photos'
+import { useParallax } from '@/hooks/useParallax'
 import { cn } from '@/lib/utils'
 
-function Picture({ src, className, eager }: { src: PhotoSource; className?: string; eager?: boolean }) {
-  return (
-    <picture>
-      <source srcSet={src.webp} type="image/webp" />
-      <img
-        src={src.jpg}
-        alt=""
-        loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : undefined}
-        decoding="async"
-        className={cn('h-full w-full object-cover grayscale', className)}
-      />
-    </picture>
-  )
-}
-
-/** Decorative photo with orange "+" marks on its top corners, as on futotempo. */
+/**
+ * Decorative photo with orange "+" marks on its top corners, as on futotempo; it opens
+ * from a clip mask and drifts (parallax) while scrolled past. The marks sit on the outer
+ * box so the clip cannot hide them.
+ */
 export function Photo({ src, className }: { src: PhotoSource; className?: string }) {
+  const parallaxRef = useParallax<HTMLImageElement>(12)
   return (
     <div className={cn('plus-corners', className)}>
-      <div className="photo-grain bg-header h-full w-full overflow-hidden">
-        <Picture src={src} />
+      <div className="photo-reveal photo-grain bg-header h-full w-full overflow-hidden">
+        <picture>
+          <source srcSet={src.webp} type="image/webp" />
+          <img
+            ref={parallaxRef}
+            src={src.jpg}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover grayscale"
+          />
+        </picture>
       </div>
     </div>
   )
@@ -30,10 +30,20 @@ export function Photo({ src, className }: { src: PhotoSource; className?: string
 
 /** Full-bleed photo behind a dark hero band, darkened from the left so white text stays legible. */
 export function HeroPhoto({ src }: { src: PhotoSource }) {
+  const parallaxRef = useParallax<HTMLImageElement>(14)
   return (
     <div aria-hidden="true" className="photo-grain absolute! inset-0 -z-10 overflow-hidden">
-      {/* keyed by the parent per photo, so a tab switch replays the settle-in */}
-      <Picture src={src} eager className="hero-photo opacity-90" />
+      <picture>
+        <source srcSet={src.webp} type="image/webp" />
+        <img
+          ref={parallaxRef}
+          src={src.jpg}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="hero-photo h-full w-full object-cover opacity-90 grayscale"
+        />
+      </picture>
       <div className="from-header/90 via-header/55 to-header/10 absolute inset-0 bg-gradient-to-r" />
     </div>
   )

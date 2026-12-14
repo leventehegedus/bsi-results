@@ -521,7 +521,7 @@ function EventTile(props: {
   return (
     <li
       className={cn(
-        'bg-card relative flex overflow-hidden border transition-colors',
+        'reveal bg-card relative flex overflow-hidden border transition-colors',
         // selected: orange frame, like the reference's highlighted fields
         selected ? 'border-brand shadow-[inset_0_0_0_1px_var(--color-brand)]' : 'border-input hover:border-foreground',
       )}

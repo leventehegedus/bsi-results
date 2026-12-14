@@ -170,15 +170,80 @@
   }
 }
 
+/*
+ * Motion, as on futotempo. Scroll-driven where the browser supports view timelines;
+ * elsewhere, and with reduced motion, everything is simply shown. No scroll hijacking.
+ * (Photos also drift with a small GSAP parallax: see useParallax, which respects
+ * reduced motion too.)
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes clip-open {
+  from {
+    clip-path: inset(16% 6% 16% 6%);
+  }
+}
+@keyframes plus-spin {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
 @keyframes hero-settle {
   from {
-    transform: scale(1.08);
+    transform: scale(1.1);
     opacity: 0;
   }
 }
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* Hero: title lines slide up out of their masks, photo settles in. */
+  .hero-line > * {
+    display: inline-block;
+    animation: line-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-line + .hero-line > * {
+    animation-delay: 0.12s;
+  }
   .hero-photo {
     animation: hero-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      /* a fixed distance, not a share of the entry: a tall card would otherwise stay
+         half-faded until it had scrolled a whole screen */
+      animation-range: entry 0 entry 12rem;
+    }
+    .photo-reveal {
+      animation: clip-open cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .plus-corners::before,
+    .plus-corners::after {
+      animation: plus-spin cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
   }
 }
 

@@ -351,7 +351,7 @@ function BinTable({ bins, stacked }: { bins: Bin[]; stacked: boolean }) {
 
 function Figure({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border px-4 py-3">
+    <div className="reveal rounded-lg border px-4 py-3">
       <dt className="mono-label text-muted-foreground">{label}</dt>
       {/* proportional figures for standalone numbers */}
       <dd className="text-primary text-3xl font-medium tracking-[-0.04em]">{value}</dd>

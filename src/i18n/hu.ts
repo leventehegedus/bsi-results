@@ -6,6 +6,7 @@ export const hu: Messages = {
     title: 'BSI eredménykereső',
     intro:
       'Böngéssz a BSI versenyeredményei között, keresd meg egy település összes befutóját, és kövess egy futót az összes versenyén.',
+    marquee: ['5K', '10K', 'Félmaraton', 'Maraton'],
     footer: 'Ez nem hivatalos felület, de a results.futanet.hu nyilvános végpontjait használja.',
     tabs: { races: 'Versenyek', town: 'Települési keresés', runner: 'Futó', jubilee: 'Jubileumi klub' },
     language: 'Nyelv',
