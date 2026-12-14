@@ -553,30 +553,31 @@ function EventTile(props: {
         )}
         <span className="text-muted-foreground text-xs">{dates}</span>
         {!single && (
-          <ul className="flex flex-wrap gap-1.5">
-            {shown.map((r) => (
-              <li key={r.id}>
-                <RacePill
-                  race={r}
-                  needsFullName={duplicates.has(r.name)}
-                  selected={props.selectedId === r.id}
-                  onSelect={props.onSelect}
-                />
-              </li>
-            ))}
+          <>
+            {/* one full-width row per list, so every name gets the same width */}
+            <ul className="flex flex-col gap-1.5">
+              {shown.map((r) => (
+                <li key={r.id}>
+                  <RacePill
+                    race={r}
+                    needsFullName={duplicates.has(r.name)}
+                    selected={props.selectedId === r.id}
+                    onSelect={props.onSelect}
+                  />
+                </li>
+              ))}
+            </ul>
             {ev.races.length > TILE_PILLS && (
-              <li>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setExpanded((x) => !x)}
-                  className="mono-label decoration-brand h-8 px-1 underline underline-offset-4 hover:decoration-2"
-                >
-                  {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
-                </button>
-              </li>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpanded((x) => !x)}
+                className="mono-label decoration-brand h-8 w-fit px-1 underline underline-offset-4 hover:decoration-2"
+              >
+                {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
+              </button>
             )}
-          </ul>
+          </>
         )}
       </div>
     </li>
@@ -598,7 +599,7 @@ function RacePill(props: {
       title={meta?.nev || r.name}
       onClick={() => props.onSelect(r.id)}
       className={cn(
-        'border-input min-h-8 border px-2.5 py-1 text-left text-xs font-medium transition-colors',
+        'border-input min-h-8 w-full border px-2.5 py-1 text-left text-xs font-medium transition-colors',
         props.selected ? 'bg-primary text-primary-foreground border-primary' : 'hover:border-foreground',
       )}
     >
