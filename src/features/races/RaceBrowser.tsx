@@ -337,7 +337,8 @@ function EventGroup(props: {
               </span>
               <span className="text-muted-foreground block text-xs">{dates}</span>
             </span>
-            <Badge variant="brand" className="mt-0.5">
+            {/* fixed width so the counts line up down the list, whatever their digits */}
+            <Badge variant="brand" className="mt-0.5 w-9 tabular-nums">
               {ev.races.length}
             </Badge>
           </button>
