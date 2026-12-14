@@ -4,14 +4,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: 0.625rem; /* 10px: small chips, menu items */
-  --radius-md: 0.875rem; /* 14px: inputs, selects */
-  --radius-lg: 1.375rem; /* 22px: list rows, alerts */
-  --radius-xl: 1.625rem; /* 26px: cards */
-  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'DM Sans', ui-sans-serif, sans-serif;
-  /* soft navy drop shadow lifted from the reference cards */
-  --shadow-card: 0 18px 40px -16px rgb(23 34 56 / 0.35);
+  /* square corners everywhere; rounded-full stays for dots and legend swatches */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-card: none;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,88 +44,88 @@
 }
 
 /*
- * "Sunday Club" palette: cream #fff6db · paper #fffbf2 · navy ink #172238 · slate #4a5368
- * blue #3558ec · brick red #c43320 · coral #ff6b54 · lilac #c4b2f2 · mint #bce3b4 · periwinkle #9db1ff.
- * Navy outlines (1.5px), pill buttons, 22–26px card corners, Bricolage Grotesque display + DM Sans body.
- * Coral, lilac, mint and periwinkle are fills only: never text on cream.
+ * "Tempózóna" palette (futotempo.vercel.app): white · ink #171717 · grey #606060
+ * · light grey #f2f2f2 · signal orange #ff350d.
+ * Square corners, hairline ink borders, Inter Tight text, Fragment Mono uppercase labels.
+ * Orange is a fill (buttons, highlights, marks) with ink on it: as text on white it is only 3.4:1.
  */
 :root {
   color-scheme: light;
-  --background: #fff6db; /* cream */
-  --foreground: #172238; /* navy ink, 14:1 */
-  --card: #fffbf2; /* paper */
-  --card-foreground: #172238;
-  --popover: #fffbf2;
-  --popover-foreground: #172238;
-  --primary: #172238; /* navy: active chips, selected tab */
-  --primary-foreground: #fff6db;
-  --secondary: #c4b2f2; /* lilac */
-  --secondary-foreground: #172238;
-  --muted: #f6ecce; /* cream pressed */
-  --muted-foreground: #4a5368; /* slate, 7:1 */
-  --accent: #ece4fb; /* lilac wash: hover / selected rows */
-  --accent-foreground: #172238;
-  --destructive: #c43320; /* brick red, 5:1 on paper */
-  --border: #e6d9b3; /* cream rule for tables and dividers; outlines use the ink */
-  --input: #172238;
-  --ring: #3558ec;
-  --brand: #3558ec; /* blue: call to action, counts, progress */
-  --brand-foreground: #ffffff; /* 4.9:1 */
-  --header: #fff6db;
-  --header-foreground: #172238;
-  --table-head: #f6ecce;
-  --table-row-hover: #fdf3d6;
-  --chart-men: #3558ec; /* blue */
-  --chart-women: #c43320; /* brick red */
-  --chart-context: #7d8496; /* slate lifted, 3.5:1 on paper */
-  --chart-series: #3558ec;
-  --chart-highlight: #c43320;
-  --chart-faster: #3558ec;
-  --chart-slower: #c43320;
-  /* page wash: the reference's coral, lilac and mint, blurred into the cream */
-  --page-gradient:
-    radial-gradient(60rem 40rem at 0% 0%, rgb(255 107 84 / 0.28), transparent 70%),
-    radial-gradient(55rem 45rem at 100% 15%, rgb(196 178 242 / 0.45), transparent 70%),
-    radial-gradient(60rem 40rem at 50% 100%, rgb(188 227 180 / 0.45), transparent 70%);
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717; /* ink: active segment, selected row */
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #171717;
+  --muted: #f2f2f2;
+  --muted-foreground: #606060; /* 6.3:1 */
+  --accent: #f2f2f2;
+  --accent-foreground: #171717;
+  --destructive: #c42a0b; /* orange darkened to 5.5:1 for error text */
+  --border: rgb(23 23 23 / 0.14);
+  --input: rgb(23 23 23 / 0.35);
+  --ring: #ff350d;
+  --brand: #ff350d; /* signal orange: call to action, counts, progress */
+  --brand-foreground: #171717; /* ink on orange 6.2:1 */
+  --header: #171717;
+  --header-foreground: #ffffff;
+  --table-head: #f2f2f2;
+  --table-row-hover: #f7f7f7;
+  --chart-men: #171717;
+  --chart-women: #d4300c; /* orange deepened to 4.9:1: also used as text */
+  --chart-context: #8c8c8c; /* 3.4:1 on white */
+  --chart-series: #171717;
+  --chart-highlight: #ff350d;
+  --chart-faster: #171717;
+  --chart-slower: #d4300c; /* shown as text in the results table */
 }
 
 .dark {
   color-scheme: dark;
-  --background: #172238; /* navy */
-  --foreground: #fff6db; /* cream */
-  --card: #1e2b46;
-  --card-foreground: #fff6db;
-  --popover: #22304e;
-  --popover-foreground: #fff6db;
-  --primary: #fff6db;
-  --primary-foreground: #172238;
-  --secondary: #c4b2f2;
-  --secondary-foreground: #172238;
-  --muted: #26355a;
-  --muted-foreground: #b9c0d3;
-  --accent: #2c3c63;
-  --accent-foreground: #fff6db;
-  --destructive: #ff8a78;
-  --border: #33436a;
-  --input: #fff6db;
-  --ring: #9db1ff;
-  --brand: #9db1ff; /* periwinkle: blue lifted for navy */
-  --brand-foreground: #172238;
-  --header: #172238;
-  --header-foreground: #fff6db;
-  --table-head: #26355a;
-  --table-row-hover: #24324f;
-  --chart-men: #9db1ff;
-  --chart-women: #ff6b54;
-  --chart-context: #8a93a8;
-  --chart-series: #9db1ff;
-  --chart-highlight: #ff6b54;
-  --chart-faster: #9db1ff;
-  --chart-slower: #ff6b54;
-  --page-gradient:
-    radial-gradient(60rem 40rem at 0% 0%, rgb(255 107 84 / 0.16), transparent 70%),
-    radial-gradient(55rem 45rem at 100% 15%, rgb(196 178 242 / 0.18), transparent 70%),
-    radial-gradient(60rem 40rem at 50% 100%, rgb(53 88 236 / 0.25), transparent 70%);
+  --background: #171717;
+  --foreground: #ffffff;
+  --card: #1f1f1f;
+  --card-foreground: #ffffff;
+  --popover: #242424;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #171717;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --accent: #2a2a2a;
+  --accent-foreground: #ffffff;
+  --destructive: #ff6a4d;
+  --border: rgb(255 255 255 / 0.14);
+  --input: rgb(255 255 255 / 0.35);
+  --ring: #ff350d;
+  --brand: #ff350d;
+  --brand-foreground: #171717;
+  --header: #0f0f0f;
+  --header-foreground: #ffffff;
+  --table-head: #2a2a2a;
+  --table-row-hover: #242424;
+  --chart-men: #e8e8e8;
+  --chart-women: #ff5a3a;
+  --chart-context: #8c8c8c;
+  --chart-series: #e8e8e8;
+  --chart-highlight: #ff5a3a;
+  --chart-faster: #e8e8e8;
+  --chart-slower: #ff5a3a;
+}
+
+/* the reference's small uppercase mono labels: nav, field labels, buttons */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 @layer base {
@@ -129,15 +134,12 @@
   }
   body {
     @apply bg-background text-foreground font-sans tabular-nums;
-    background-image: var(--page-gradient);
-    /* the wash stays put behind the content instead of stretching down a long page */
-    background-attachment: fixed;
   }
   h1,
   h2,
   h3,
   h4,
   [data-slot='card-title'] {
-    @apply font-display font-extrabold tracking-[-0.03em];
+    @apply font-display font-medium tracking-[-0.04em];
   }
 }

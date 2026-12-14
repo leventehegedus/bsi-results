@@ -144,7 +144,7 @@ export function RunnerProfile() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-muted-foreground text-xs">{t.favourites.runners}</span>
               {savedRunners.map((x) => (
-                <span key={`${x.name}-${x.yob ?? ''}`} className="bg-muted/60 flex items-center rounded-full border text-xs">
+                <span key={`${x.name}-${x.yob ?? ''}`} className="bg-muted/60 flex items-center border text-xs">
                   <button
                     type="button"
                     disabled={busy}

@@ -12,8 +12,8 @@ const LANDMARKS = ['Budapest', 'Debrecen', 'Szeged', 'Pécs', 'Győr', 'Miskolc'
 
 /** the country is white in both themes, so what's drawn on it uses fixed colours too */
 const COUNTRY = '#ffffff'
-const INK = '#172238' /* navy */
-const HEAT = '#3558ec' /* brand blue, the busiest square; fixed for the same reason */
+const INK = '#171717' /* ink */
+const HEAT = '#ff350d' /* signal orange, the busiest square; fixed for the same reason */
 
 const fill = (percent: number) => `color-mix(in oklab, ${HEAT} ${percent}%, ${COUNTRY})`
 
