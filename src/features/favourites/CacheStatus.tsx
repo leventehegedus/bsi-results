@@ -29,7 +29,7 @@ export function CacheStatus({ watch, disabled }: { watch: unknown; disabled?: bo
           type="button"
           variant="ghost"
           size="sm"
-          className="h-6 px-2"
+          className="px-2"
           disabled={disabled}
           onClick={() => clearScanCache().then(() => setCount(0))}
         >

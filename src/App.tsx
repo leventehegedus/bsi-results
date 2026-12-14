@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Footprints, ListOrdered, MapPin, Medal, Monitor, Moon, Sun, UserRound, type LucideIcon } from 'lucide-react'
+import { ListOrdered, MapPin, Medal, Monitor, Moon, Sun, UserRound, type LucideIcon } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RaceBrowser } from '@/features/races/RaceBrowser'
 import { JubileeClub } from '@/features/jubilee/JubileeClub'
@@ -11,6 +11,8 @@ import { LANGS, saveLang, useLang, useT } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { applyTheme, saveTheme, THEME_MODES, watchSystemTheme, type ThemeMode } from '@/theme'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { photos, type PhotoSource } from '@/assets/photos'
+import { HeroPhoto, Photo } from '@/components/Photo'
 
 export default function App() {
   const dispatch = useAppDispatch()
@@ -39,22 +41,16 @@ export default function App() {
       onValueChange={(v) => dispatch(setTab(v as AppTab))}
       className="flex min-h-svh flex-col gap-0"
     >
-      <header className="bg-header/55 text-header-foreground border-header-foreground/15 sticky top-0 z-50 border-b backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            {/* brand mark: coral disc, as in the reference's logo */}
-            <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ff6b54] text-[#172238]">
-              <Footprints className="size-5" />
-            </span>
-            <span className="font-display text-2xl font-extrabold tracking-[-0.04em]">BSI</span>
-          </div>
-          {/* the reference's header nav; on phones it drops to its own scrollable row */}
-          <TabsList className="order-last -mx-1 h-auto w-[calc(100%+0.5rem)] justify-start gap-1 overflow-x-auto px-1 md:order-none md:mx-0 md:w-auto md:overflow-visible md:px-0">
+      <header className="bg-header/95 text-header-foreground sticky top-0 z-50 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 sm:px-6">
+          <span className="text-lg font-medium tracking-[-0.03em] uppercase">{t.app.title}</span>
+          {/* the reference's mono nav; on phones it drops to its own scrollable row */}
+          <TabsList className="order-last -mx-1 h-auto w-[calc(100%+0.5rem)] justify-start gap-5 overflow-x-auto border-0 p-0 px-1 md:order-none md:mx-0 md:w-auto md:overflow-visible md:px-0">
             {NAV.map(({ value, Icon }) => (
               <TabsTrigger
                 key={value}
                 value={value}
-                className="text-header-foreground h-9 flex-none border-transparent px-3.5"
+                className="mono-label text-[0.72rem] text-header-foreground/80 dark:text-header-foreground/80 hover:text-header-foreground data-[state=active]:text-header-foreground dark:data-[state=active]:text-header-foreground h-9 flex-none px-0 hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:hover:bg-transparent"
               >
                 <Icon /> {t.app.tabs[value]}
               </TabsTrigger>
@@ -79,7 +75,7 @@ export default function App() {
             <Segmented label={t.app.language}>
               {LANGS.map((l) => (
                 <SegmentButton key={l} active={lang === l} onClick={() => dispatch(setLang(l))} lang={l}>
-                  <span className="uppercase">{l}</span>
+                  {l}
                 </SegmentButton>
               ))}
             </Segmented>
@@ -87,16 +83,18 @@ export default function App() {
         </div>
       </header>
 
-      <section>
-        <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20">
-          <h1 className="text-5xl leading-[0.9] tracking-[-0.045em] uppercase sm:text-7xl lg:text-8xl">
-            <TwoToneTitle text={t.app.title} />
+      {/* dark hero band over a black-and-white photo, one per tab, as on futotempo */}
+      <section className="bg-header text-header-foreground relative isolate">
+        <HeroPhoto key={tab} src={HERO_PHOTOS[tab]} />
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20">
+          <h1 className="text-5xl leading-[0.95] tracking-[-0.05em] uppercase sm:text-7xl lg:text-[5.5rem]">
+            <HeroTitle text={t.app.title} />
           </h1>
-          <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed sm:text-xl">{t.app.intro}</p>
+          <p className="text-header-foreground/85 max-w-xl text-lg leading-relaxed">{t.app.intro}</p>
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
           <TabsContent value="races">
             <RaceBrowser />
           </TabsContent>
@@ -112,26 +110,37 @@ export default function App() {
           </TabsContent>
       </main>
 
-      {/* blue footer band with an oversized wordmark, after the reference */}
-      <footer className="overflow-hidden rounded-t-[3rem] bg-[#3558ec] text-[#fff6db]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 pt-12 sm:px-6">
-          <p className="max-w-2xl text-base sm:text-lg">
+      {/* futotempo's photo pair above the footer */}
+      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-16 sm:gap-10 sm:px-6">
+        <Photo src={photos.legs} className="h-48 sm:h-72" />
+        <Photo src={photos.shoe} className="h-48 sm:h-72" />
+      </div>
+
+      <footer className="bg-muted text-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-14 pb-8 sm:px-6">
+          <p className="max-w-2xl text-sm">
             {footerBefore}
             <a
               href="https://results.futanet.hu"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold underline underline-offset-4 hover:no-underline"
+              className="decoration-brand font-medium underline underline-offset-4 hover:decoration-2"
             >
               results.futanet.hu
             </a>
             {footerAfter}
           </p>
-          <p
-            aria-hidden
-            className="font-display -mb-[0.18em] text-[clamp(2.5rem,8vw,7rem)] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap uppercase"
-          >
-            {t.app.title}
+          {/* the reference's hairline with orange "+" marks at both ends */}
+          <div aria-hidden className="text-brand flex items-center gap-1 text-lg leading-none">
+            <span>+</span>
+            <span className="bg-foreground/35 h-px flex-1" />
+            <span>+</span>
+          </div>
+          <p aria-hidden className="text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.95] font-medium tracking-[-0.05em] uppercase">
+            <TwoToneTitle text={t.app.title} />
+          </p>
+          <p className="mono-label text-muted-foreground border-foreground/35 border-t pt-6">
+            © {YEAR} {t.app.title}
           </p>
         </div>
       </footer>
@@ -139,15 +148,42 @@ export default function App() {
   )
 }
 
-/** The reference's two-colour headline: last word in brick red, the rest in blue. */
+/** The reference's two-tone headline: last word in signal orange, the rest in the surrounding ink. */
+/**
+ * The hero's two-line headline: each line slides up out of its own mask (see .hero-line),
+ * the last word in orange, as on futotempo.
+ */
+function HeroTitle({ text }: { text: string }) {
+  const cut = text.lastIndexOf(' ')
+  return (
+    <>
+      <span className="hero-line block overflow-hidden pt-[0.14em]">
+        <span>{text.slice(0, cut)}</span>
+      </span>
+      <span className="hero-line block overflow-hidden pt-[0.14em]">
+        <span className="text-brand">{text.slice(cut + 1)}.</span>
+      </span>
+    </>
+  )
+}
+
 function TwoToneTitle({ text }: { text: string }) {
   const cut = text.lastIndexOf(' ')
   return (
     <>
-      <span className="text-[#3558ec] dark:text-[#9db1ff]">{text.slice(0, cut + 1)}</span>
-      <span className="text-[#c43320] dark:text-[#ff6b54]">{text.slice(cut + 1)}.</span>
+      {text.slice(0, cut + 1)}
+      <span className="text-brand">{text.slice(cut + 1)}.</span>
     </>
   )
+}
+
+const YEAR = new Date().getFullYear()
+
+const HERO_PHOTOS: Record<AppTab, PhotoSource> = {
+  races: photos.crowd,
+  town: photos.street,
+  runner: photos.dusk,
+  jubilee: photos.hill,
 }
 
 const NAV: { value: AppTab; Icon: LucideIcon }[] = [
@@ -162,7 +198,7 @@ const THEME_ICONS: Record<ThemeMode, LucideIcon> = { light: Sun, dark: Moon, sys
 /** A small group of mutually exclusive buttons (theme, language). */
 function Segmented({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="border-header-foreground flex gap-0.5 rounded-full border-[1.5px] p-0.5 text-xs font-semibold">
+    <div role="group" aria-label={label} className="border-header-foreground/35 flex border">
       {children}
     </div>
   )
@@ -185,7 +221,7 @@ function SegmentButton(props: {
       aria-pressed={props.active}
       onClick={props.onClick}
       className={cn(
-        'flex h-7 min-w-8 items-center justify-center rounded-full px-2.5 transition-colors',
+        'mono-label flex h-[30px] min-w-8 items-center justify-center px-2 transition-colors',
         props.active
           ? 'bg-header-foreground text-header'
           : 'text-header-foreground/75 hover:text-header-foreground hover:bg-header-foreground/10',

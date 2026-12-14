@@ -119,9 +119,9 @@ export function RaceSplits({ raceId }: { raceId: string }) {
 
 function Tile(props: { label: string; value: string; note: string; color?: string }) {
   return (
-    <div className="bg-muted/40 rounded-md border px-4 py-3">
-      <dt className="text-muted-foreground text-xs">{props.label}</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums" style={props.color ? { color: props.color } : undefined}>
+    <div className="reveal bg-muted/40 rounded-md border px-4 py-3">
+      <dt className="mono-label text-muted-foreground">{props.label}</dt>
+      <dd className="mt-1 text-3xl font-medium tracking-[-0.04em] tabular-nums" style={props.color ? { color: props.color } : undefined}>
         {props.value}
       </dd>
       <p className="text-muted-foreground mt-0.5 text-xs">{props.note}</p>

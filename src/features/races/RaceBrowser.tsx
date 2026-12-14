@@ -337,7 +337,8 @@ function EventGroup(props: {
               </span>
               <span className="text-muted-foreground block text-xs">{dates}</span>
             </span>
-            <Badge variant="brand" className="mt-0.5">
+            {/* fixed width so the counts line up down the list, whatever their digits */}
+            <Badge variant="brand" className="mt-0.5 w-9 tabular-nums">
               {ev.races.length}
             </Badge>
           </button>
@@ -412,7 +413,7 @@ function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) 
     { v: 'tiles' as const, Icon: LayoutGrid, label: t.races.viewTiles },
   ]
   return (
-    <div role="group" aria-label={t.races.view} className="border-foreground flex gap-0.5 rounded-full border-[1.5px] p-0.5">
+    <div role="group" aria-label={t.races.view} className="border-input flex border">
       {options.map(({ v, Icon, label }) => (
         <button
           key={v}
@@ -422,7 +423,7 @@ function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) 
           aria-pressed={props.view === v}
           onClick={() => props.onChange(v)}
           className={cn(
-            'flex h-7 w-8 items-center justify-center rounded-full transition-colors',
+            'flex h-[30px] w-8 items-center justify-center transition-colors',
             props.view === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent',
           )}
         >
@@ -433,10 +434,8 @@ function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) 
   )
 }
 
-/** Date-block fills from the reference's schedule rows; navy text reads on all of them. */
 /** Lists shown on a tile before "+N more". */
 const TILE_PILLS = 6
-const TILE_FILLS = ['bg-[#ff6b54]', 'bg-[#c4b2f2]', 'bg-[#9db1ff]', 'bg-[#bce3b4]']
 
 /** Events as a grid of tiles, one year at a time (all years while searching). */
 function RaceTiles(props: {
@@ -475,8 +474,8 @@ function RaceTiles(props: {
               aria-pressed={y.year === active}
               onClick={() => setYear(y.year)}
               className={cn(
-                'border-foreground h-9 rounded-full border-[1.5px] px-4 text-sm font-medium transition-colors',
-                y.year === active ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+                'border-input mono-label h-8 border px-3 transition-colors',
+                y.year === active ? 'bg-primary text-primary-foreground border-primary' : 'hover:border-foreground',
               )}
             >
               {y.year}
@@ -485,11 +484,10 @@ function RaceTiles(props: {
         </div>
       )}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {events.slice(0, MAX_VISIBLE).map((ev, i) => (
+        {events.slice(0, MAX_VISIBLE).map((ev) => (
           <EventTile
             key={ev.key}
             event={ev}
-            fill={TILE_FILLS[i % TILE_FILLS.length]}
             selectedId={props.selectedId}
             onSelect={props.onSelect}
           />
@@ -504,7 +502,6 @@ function RaceTiles(props: {
 
 function EventTile(props: {
   event: VisibleEvent
-  fill: string
   selectedId: string | null
   onSelect: (id: string) => void
 }) {
@@ -525,21 +522,21 @@ function EventTile(props: {
   return (
     <li
       className={cn(
-        'border-foreground bg-card relative flex overflow-hidden rounded-xl border-[1.5px] transition-shadow',
-        selected ? 'ring-brand ring-offset-card ring-2 ring-offset-2' : 'hover:shadow-card',
+        'reveal bg-card relative flex overflow-hidden border transition-colors',
+        // selected: orange frame, like the reference's highlighted fields
+        selected ? 'border-brand shadow-[inset_0_0_0_1px_var(--color-brand)]' : 'border-input hover:border-foreground',
       )}
     >
       <div
         className={cn(
-          'border-foreground flex w-24 shrink-0 flex-col items-center justify-center border-r-[1.5px] border-dashed px-2 py-4 text-center text-[#172238]',
-          props.fill,
+          'bg-muted flex w-24 shrink-0 flex-col items-center justify-center gap-1 border-r border-dashed border-foreground/35 px-2 py-4 text-center',
         )}
       >
-        <span className="text-xs font-semibold tracking-[0.14em] uppercase">
+        <span className="mono-label">
           {day.toLocaleDateString(lang, { month: 'short' })}
         </span>
-        <span className="font-display text-4xl leading-none font-extrabold tracking-tight">{day.getDate()}</span>
-        <span className="text-xs">{day.toLocaleDateString(lang, { weekday: 'long' })}</span>
+        <span className="text-4xl leading-none font-medium tracking-[-0.05em]">{day.getDate()}</span>
+        <span className="text-muted-foreground text-xs">{day.toLocaleDateString(lang, { weekday: 'long' })}</span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         {single ? (
@@ -547,39 +544,40 @@ function EventTile(props: {
           <button
             type="button"
             onClick={() => props.onSelect(single.id)}
-            className="font-display text-left text-lg leading-tight font-bold tracking-tight break-words after:absolute after:inset-0"
+            className="text-left text-lg leading-tight font-medium tracking-[-0.03em] break-words after:absolute after:inset-0"
           >
             {label}
           </button>
         ) : (
-          <h3 className="text-lg leading-tight font-bold break-words">{label}</h3>
+          <h3 className="text-lg leading-tight break-words">{label}</h3>
         )}
         <span className="text-muted-foreground text-xs">{dates}</span>
         {!single && (
-          <ul className="flex flex-wrap gap-1.5">
-            {shown.map((r) => (
-              <li key={r.id}>
-                <RacePill
-                  race={r}
-                  needsFullName={duplicates.has(r.name)}
-                  selected={props.selectedId === r.id}
-                  onSelect={props.onSelect}
-                />
-              </li>
-            ))}
+          <>
+            {/* one full-width row per list, so every name gets the same width */}
+            <ul className="flex flex-col gap-1.5">
+              {shown.map((r) => (
+                <li key={r.id}>
+                  <RacePill
+                    race={r}
+                    needsFullName={duplicates.has(r.name)}
+                    selected={props.selectedId === r.id}
+                    onSelect={props.onSelect}
+                  />
+                </li>
+              ))}
+            </ul>
             {ev.races.length > TILE_PILLS && (
-              <li>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setExpanded((x) => !x)}
-                  className="text-brand rounded-full px-2 py-0.5 text-xs font-semibold underline-offset-4 hover:underline"
-                >
-                  {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
-                </button>
-              </li>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpanded((x) => !x)}
+                className="mono-label decoration-brand h-8 w-fit px-1 underline underline-offset-4 hover:decoration-2"
+              >
+                {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
+              </button>
             )}
-          </ul>
+          </>
         )}
       </div>
     </li>
@@ -601,8 +599,8 @@ function RacePill(props: {
       title={meta?.nev || r.name}
       onClick={() => props.onSelect(r.id)}
       className={cn(
-        'border-foreground rounded-full border px-2.5 py-0.5 text-left text-xs font-medium transition-colors',
-        props.selected ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+        'border-input min-h-8 w-full border px-2.5 py-1 text-left text-xs font-medium transition-colors',
+        props.selected ? 'bg-primary text-primary-foreground border-primary' : 'hover:border-foreground',
       )}
     >
       {meta?.nev || r.name}

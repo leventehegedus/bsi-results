@@ -12,8 +12,8 @@ const LANDMARKS = ['Budapest', 'Debrecen', 'Szeged', 'Pécs', 'Győr', 'Miskolc'
 
 /** the country is white in both themes, so what's drawn on it uses fixed colours too */
 const COUNTRY = '#ffffff'
-const INK = '#172238' /* navy */
-const HEAT = '#3558ec' /* brand blue, the busiest square; fixed for the same reason */
+const INK = '#171717' /* ink */
+const HEAT = '#ff350d' /* signal orange, the busiest square; fixed for the same reason */
 
 const fill = (percent: number) => `color-mix(in oklab, ${HEAT} ${percent}%, ${COUNTRY})`
 
@@ -102,14 +102,14 @@ export function HungaryHeatmap({ rows, onShowTown }: { rows: BreakdownRow[]; onS
               y={c.y}
               width={CELL - 1}
               height={CELL - 1}
-              rx={2}
+              rx={0}
               fill={fill(mix(c.count))}
               onPointerEnter={() => setActive(i)}
               onClick={() => pick(i)}
               className="cursor-pointer"
             />
           ))}
-          {cell && <rect x={cell.x} y={cell.y} width={CELL - 1} height={CELL - 1} rx={2} fill="none" stroke={INK} strokeWidth={2} className="pointer-events-none" />}
+          {cell && <rect x={cell.x} y={cell.y} width={CELL - 1} height={CELL - 1} rx={0} fill="none" stroke={INK} strokeWidth={2} className="pointer-events-none" />}
           {landmarks.map(([name, x, y]) => (
             <text
               key={name}

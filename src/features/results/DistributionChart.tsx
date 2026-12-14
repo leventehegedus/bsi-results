@@ -6,7 +6,7 @@ const M = { top: 22, right: 16, bottom: 36, left: 48 }
 const MAX_BAR = 24
 const GAP = 2
 const MIN_SLOT_FOR_GAP = 4
-const RADIUS = 4
+const RADIUS = 0 // square bars, like the rest of the design
 /** cut-off labels closer than this would collide: the line stays, the label is dropped */
 const LABEL_SPACING = 30
 const TICK_STEPS = [60, 120, 300, 600, 900, 1200, 1800, 3600, 5400, 7200]

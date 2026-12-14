@@ -248,9 +248,9 @@ export function RaceWeather({ raceId, meta }: { raceId: string; meta: RaceMeta }
 
 function Tile(props: { label: string; value: string; sub?: (string | null)[]; icon?: React.ReactNode }) {
   return (
-    <div className="rounded-lg border px-4 py-3">
-      <dt className="text-muted-foreground text-xs">{props.label}</dt>
-      <dd className="flex items-center gap-2 text-2xl font-semibold tabular-nums">
+    <div className="reveal rounded-lg border px-4 py-3">
+      <dt className="mono-label text-muted-foreground">{props.label}</dt>
+      <dd className="flex items-center gap-2 text-3xl font-medium tracking-[-0.04em] tabular-nums">
         {props.value}
         {props.icon}
       </dd>

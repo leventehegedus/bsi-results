@@ -6,7 +6,7 @@ const HEIGHT = 260
 const M = { top: 16, right: 16, bottom: 44, left: 52 }
 const MAX_BAR = 44
 const GAP = 2
-const RADIUS = 4
+const RADIUS = 0 // square bars, like the rest of the design
 /** candidate gridline steps, as a share (1 % … 20 %) */
 const STEPS = [0.01, 0.02, 0.025, 0.05, 0.1, 0.2]
 

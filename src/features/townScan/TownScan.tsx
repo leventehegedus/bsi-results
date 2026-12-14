@@ -126,7 +126,7 @@ export function TownScan() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-muted-foreground text-xs">{t.favourites.towns}</span>
               {saved.map((town) => (
-                <span key={town} className="bg-muted/60 flex items-center rounded-full border text-xs">
+                <span key={town} className="bg-muted/60 flex items-center border text-xs">
                   <button
                     type="button"
                     disabled={running}
