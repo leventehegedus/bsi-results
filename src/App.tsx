@@ -198,7 +198,7 @@ const THEME_ICONS: Record<ThemeMode, LucideIcon> = { light: Sun, dark: Moon, sys
 /** A small group of mutually exclusive buttons (theme, language). */
 function Segmented({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="border-header-foreground/35 flex gap-0.5 border p-0.5">
+    <div role="group" aria-label={label} className="border-header-foreground/35 flex border">
       {children}
     </div>
   )
@@ -221,7 +221,7 @@ function SegmentButton(props: {
       aria-pressed={props.active}
       onClick={props.onClick}
       className={cn(
-        'mono-label flex h-7 min-w-8 items-center justify-center px-2 transition-colors',
+        'mono-label flex h-[30px] min-w-8 items-center justify-center px-2 transition-colors',
         props.active
           ? 'bg-header-foreground text-header'
           : 'text-header-foreground/75 hover:text-header-foreground hover:bg-header-foreground/10',

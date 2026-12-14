@@ -18,7 +18,7 @@ const buttonVariants = cva(
         link: 'text-foreground underline underline-offset-4 decoration-brand hover:decoration-2',
       },
       size: {
-        default: 'h-11 px-6 has-[>svg]:px-5',
+        default: 'h-10 px-5 has-[>svg]:px-4',
         sm: 'h-8 gap-1.5 px-3 has-[>svg]:px-2.5',
         lg: 'h-12 px-7 has-[>svg]:px-6',
         icon: 'size-10',

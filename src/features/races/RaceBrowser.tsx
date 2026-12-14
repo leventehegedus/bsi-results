@@ -412,7 +412,7 @@ function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) 
     { v: 'tiles' as const, Icon: LayoutGrid, label: t.races.viewTiles },
   ]
   return (
-    <div role="group" aria-label={t.races.view} className="border-input flex gap-0.5 border p-0.5">
+    <div role="group" aria-label={t.races.view} className="border-input flex border">
       {options.map(({ v, Icon, label }) => (
         <button
           key={v}
@@ -422,7 +422,7 @@ function ViewToggle(props: { view: RaceView; onChange: (v: RaceView) => void }) 
           aria-pressed={props.view === v}
           onClick={() => props.onChange(v)}
           className={cn(
-            'flex h-7 w-8 items-center justify-center transition-colors',
+            'flex h-[30px] w-8 items-center justify-center transition-colors',
             props.view === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent',
           )}
         >
@@ -569,7 +569,7 @@ function EventTile(props: {
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpanded((x) => !x)}
-                  className="mono-label decoration-brand px-1 py-0.5 underline underline-offset-4 hover:decoration-2"
+                  className="mono-label decoration-brand h-8 px-1 underline underline-offset-4 hover:decoration-2"
                 >
                   {expanded ? t.races.fewerLists : t.races.moreLists(ev.races.length - TILE_PILLS)}
                 </button>
@@ -597,7 +597,7 @@ function RacePill(props: {
       title={meta?.nev || r.name}
       onClick={() => props.onSelect(r.id)}
       className={cn(
-        'border-input border px-2.5 py-1 text-left text-xs font-medium transition-colors',
+        'border-input min-h-8 border px-2.5 py-1 text-left text-xs font-medium transition-colors',
         props.selected ? 'bg-primary text-primary-foreground border-primary' : 'hover:border-foreground',
       )}
     >

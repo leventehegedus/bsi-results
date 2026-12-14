@@ -222,7 +222,7 @@ export function JubileeClub() {
                 value={draftYob}
                 onChange={(e) => setDraftYob(e.target.value.replace(/\D/g, '').slice(0, 4))}
               />
-              <Button type="submit" variant="brand" size="sm" disabled={!canSearch}>
+              <Button type="submit" variant="brand" disabled={!canSearch}>
                 <Search /> {t.jubilee.searchButton}
               </Button>
             </form>
@@ -245,7 +245,7 @@ export function JubileeClub() {
                   disabled={searching}
                   onClick={() => dispatch(setBand(band.id))}
                   className={cn(
-                    'border-input flex items-center gap-1.5 border px-2.5 py-1 text-sm transition-colors disabled:opacity-50',
+                    'border-input flex h-8 items-center gap-1.5 border px-2.5 text-sm transition-colors disabled:opacity-50',
                     !searching && band.id === j.band
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'hover:bg-accent',

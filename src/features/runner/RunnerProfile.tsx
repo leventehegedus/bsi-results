@@ -767,7 +767,7 @@ function QuickFilters(props: {
     <div className="flex flex-wrap items-center gap-1.5">
       <span className="text-muted-foreground mr-1 text-xs">{props.label}:</span>
       {props.options.map((o) => (
-        <Button key={o.key} variant="outline" size="sm" className="text-foreground h-7 px-2" onClick={() => props.onPick(o.key)}>
+        <Button key={o.key} variant="outline" size="sm" className="text-foreground px-2" onClick={() => props.onPick(o.key)}>
           {o.label}
           <span className="text-muted-foreground tabular-nums">{o.count}</span>
         </Button>
