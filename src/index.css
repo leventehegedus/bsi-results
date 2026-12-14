@@ -203,11 +203,6 @@
     opacity: 0;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   /* Hero: title lines slide up out of their masks, photo settles in. */
@@ -220,9 +215,6 @@
   }
   .hero-photo {
     animation: hero-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .marquee-track {
-    animation: marquee 40s linear infinite;
   }
 
   @supports (animation-timeline: view()) {

@@ -111,12 +111,10 @@ export default function App() {
       </main>
 
       {/* futotempo's photo pair above the footer */}
-      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-4 sm:gap-10 sm:px-6">
+      <div aria-hidden className="mx-auto grid w-full max-w-7xl grid-cols-[2fr_1fr] gap-6 px-4 pt-6 pb-16 sm:gap-10 sm:px-6">
         <Photo src={photos.legs} className="h-48 sm:h-72" />
         <Photo src={photos.shoe} className="h-48 sm:h-72" />
       </div>
-
-      <Marquee words={t.app.marquee} />
 
       <footer className="bg-muted text-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-14 pb-8 sm:px-6">
@@ -166,29 +164,6 @@ function HeroTitle({ text }: { text: string }) {
         <span className="text-brand">{text.slice(cut + 1)}.</span>
       </span>
     </>
-  )
-}
-
-/** Huge looping band of race distances above the footer; decorative, hidden from assistive tech. */
-function Marquee({ words }: { words: readonly string[] }) {
-  // Two identical halves: the animation moves by exactly one half, so the loop is seamless.
-  const half = (
-    <span className="flex shrink-0 items-center gap-[0.4em] pr-[0.4em]">
-      {words.map((w) => (
-        <span key={w} className="flex items-center gap-[0.4em]">
-          {w}
-          <span className="text-brand">+</span>
-        </span>
-      ))}
-    </span>
-  )
-  return (
-    <div aria-hidden="true" className="overflow-hidden py-6 select-none md:py-10">
-      <div className="marquee-track text-foreground/10 flex w-max text-[clamp(3.5rem,10vw,9rem)] leading-none font-medium tracking-[-0.05em] uppercase">
-        {half}
-        {half}
-      </div>
-    </div>
   )
 }
 

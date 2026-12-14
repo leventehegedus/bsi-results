@@ -7,7 +7,6 @@ export const en = {
     title: 'BSI Results Explorer',
     intro:
       'Browse BSI race results, find every finisher from a given town, and follow a runner across all races.',
-    marquee: ['5K', '10K', 'Half marathon', 'Marathon'],
     footer: 'This is not an official site, but it uses the public endpoints of results.futanet.hu.',
     tabs: { races: 'Race browser', town: 'Town search', runner: 'Runner', jubilee: 'Jubilee club' },
     language: 'Language',
