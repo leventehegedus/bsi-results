@@ -50,7 +50,7 @@ export default function App() {
               <TabsTrigger
                 key={value}
                 value={value}
-                className="mono-label text-[0.72rem] text-header-foreground/80 dark:text-header-foreground/80 hover:text-header-foreground data-[state=active]:text-header-foreground dark:data-[state=active]:text-header-foreground h-9 flex-none px-0 hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:hover:bg-transparent cursor-pointer underline-offset-4 hover:underline data-[state=active]:hover:no-underline data-[state=active]:focus-visible:ring-0 data-[state=active]:focus-visible:outline-none"
+                className="mono-label text-[0.72rem] text-header-foreground/80 dark:text-header-foreground/80 hover:text-header-foreground data-[state=active]:text-header-foreground dark:data-[state=active]:text-header-foreground h-9 flex-none px-0 hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:hover:bg-transparent cursor-pointer hover:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:focus-visible:ring-0 data-[state=active]:focus-visible:outline-none"
               >
                 <Icon /> {t.app.tabs[value]}
               </TabsTrigger>
