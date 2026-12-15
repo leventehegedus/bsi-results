@@ -50,7 +50,7 @@ export default function App() {
               <TabsTrigger
                 key={value}
                 value={value}
-                className="mono-label text-[0.72rem] text-header-foreground/80 dark:text-header-foreground/80 hover:text-header-foreground data-[state=active]:text-header-foreground dark:data-[state=active]:text-header-foreground h-9 flex-none px-0 hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:hover:bg-transparent"
+                className="mono-label text-[0.72rem] text-header-foreground/80 dark:text-header-foreground/80 hover:text-header-foreground data-[state=active]:text-header-foreground dark:data-[state=active]:text-header-foreground h-9 flex-none px-0 hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-[inset_0_-2px_0_var(--color-brand)] data-[state=active]:hover:bg-transparent cursor-pointer underline-offset-4 hover:underline data-[state=active]:hover:no-underline data-[state=active]:focus-visible:ring-0 data-[state=active]:focus-visible:outline-none"
               >
                 <Icon /> {t.app.tabs[value]}
               </TabsTrigger>
@@ -221,9 +221,9 @@ function SegmentButton(props: {
       aria-pressed={props.active}
       onClick={props.onClick}
       className={cn(
-        'mono-label flex h-[30px] min-w-8 items-center justify-center px-2 transition-colors',
+        'mono-label flex h-[30px] min-w-8 cursor-pointer items-center justify-center px-2 transition-colors',
         props.active
-          ? 'bg-header-foreground text-header'
+          ? 'bg-header-foreground text-header outline-none'
           : 'text-header-foreground/75 hover:text-header-foreground hover:bg-header-foreground/10',
       )}
     >
